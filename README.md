@@ -32,11 +32,15 @@ Para permitir a comunicação entre elas, foi utilizado o modo de rede **Host-On
 
 Após a configuração, foi identificado o endereço IP da máquina Metasploitable 2 por meio do comando `ip a`.
 
+![Preparação do ambiente](imagens/01-ip.png)
+
 No Kali Linux, a conectividade com a máquina de destino foi verificada utilizando o comando `ping`. Em seguida, foi realizada uma análise de portas e serviços com a ferramenta Nmap, utilizando o seguinte comando:
 
 ```bash
 nmap -sV -p 21,22,80,139,445 192.168.56.101
 ```
+
+![Nmap](imagens/02-nmap.png)
 
 A análise permitiu identificar os serviços disponíveis nas portas selecionadas, que foram utilizados como referência para os exercícios seguintes.
 
@@ -70,6 +74,7 @@ Lista de senhas:
 ```bash
 echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt
 ```
+![Criando Wordlists](imagens/03-criando-wordlists.png)
 
 **3.3 — Execução com Medusa**
 
@@ -78,6 +83,7 @@ Com as listas preparadas, foi utilizada a ferramenta Medusa para realizar as ten
 ```bash
 medusa -h 192.168.56.101 -U users.txt -P pass.txt -M ftp -t 6
 ```
+![Ataque Medusa](imagens/04-ataque-medusa.png)
 
 O comando utilizou o módulo FTP, as duas wordlists criadas e seis tarefas simultâneas.
 
@@ -88,6 +94,8 @@ Durante a execução, a ferramenta identificou uma combinação de usuário e se
 Para validar o resultado, foi realizada uma nova conexão ao serviço FTP, utilizando as credenciais identificadas pelo Medusa.
 
 A autenticação foi concluída com sucesso, confirmando que a combinação encontrada permitia acesso ao serviço.
+
+![Login Successful](imagens/05-login-successfull.png)
 
 **Conclusão do exercício:** a atividade demonstrou os riscos associados ao uso de credenciais fracas e à ausência de mecanismos adequados de proteção contra tentativas automatizadas de autenticação.
 
@@ -102,6 +110,8 @@ Inicialmente, foi acessada a aplicação DVWA pelo navegador, utilizando o ender
 
 Foi realizada uma tentativa de login com credenciais aleatórias, que resultou em uma mensagem de erro.
 
+![Network](imagens/06-network-formulario.png)
+
 Em seguida, foram abertas as Ferramentas do Desenvolvedor do navegador, acessadas pela opção *Inspecionar*, e selecionada a aba **Network**.
 
 Nessa etapa, foram analisadas as requisições realizadas pelo formulário, identificando os campos enviados e a mensagem retornada pela aplicação quando a autenticação não era bem-sucedida.
@@ -109,6 +119,8 @@ Nessa etapa, foram analisadas as requisições realizadas pelo formulário, iden
 **4.2 — Criação das wordlists**
 
 Foram criadas duas novas listas, uma contendo possíveis nomes de usuários e outra contendo possíveis senhas, seguindo o mesmo procedimento utilizado no exercício anterior.
+
+![Criando Wordlists](imagens/07-criacao-wordlists.png)
 
 **4.3 — Execução com Medusa**
 
@@ -130,7 +142,11 @@ Durante a execução, foram identificados resultados `SUCCESS` que não correspo
 
 Apesar dessa inconsistência, foi possível identificar uma combinação válida entre os resultados apresentados.
 
+![Resultado](imagens/08-resultado-formulario.png)
+
 Para confirmar a descoberta, foi realizado um novo login manual no DVWA utilizando as credenciais identificadas pela ferramenta. O acesso foi bem-sucedido.
+
+![DVWA](imagens/09-validacao-dvwa.png)
 
 **Conclusão do exercício:** a atividade permitiu compreender como formulários web processam requisições de autenticação e como a interpretação incorreta das respostas da aplicação pode gerar falsos positivos durante testes automatizados. Também demonstrou a importância de validar os resultados obtidos pelas ferramentas.
 
@@ -146,6 +162,8 @@ Inicialmente, foi utilizada a ferramenta Enum4linux para obter informações sob
 ```bash
 enum4linux -a 192.168.56.101 | tee enum4_output.txt
 ```
+
+![Enumeração](imagens/10-enumeracao-smb.png)
 
 O resultado foi exibido no terminal e armazenado no arquivo `enum4_output.txt`.
 
@@ -173,6 +191,8 @@ Lista de senhas:
 echo -e "password\n123456\nWelcome123\nmsfadmin" > senhas_spray.txt
 ```
 
+![Wordlists](imagens/11-criacao-wordlists.png)
+
 **5.3 — Execução com Medusa**
 
 Foi utilizado o módulo SMBNT da ferramenta Medusa para realizar os testes de autenticação:
@@ -180,6 +200,8 @@ Foi utilizado o módulo SMBNT da ferramenta Medusa para realizar os testes de au
 ```bash
 medusa -h 192.168.56.101 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T 50
 ```
+
+![Medusa Password Spraying](imagens/12-medusa-password-spraying.png)
 
 A execução utilizou as listas preparadas, o módulo SMBNT e os parâmetros de tarefas simultâneas definidos no comando.
 
@@ -194,6 +216,8 @@ smbclient -L //192.168.56.101 -U msfadmin
 Ao solicitar a senha, foram inseridas as credenciais identificadas durante a execução do Medusa.
 
 A autenticação foi bem-sucedida, confirmando a validade da combinação encontrada.
+
+![Validação smbclient](imagens/13-validacao-acesso-smbclient.png)
 
 **Conclusão do exercício:** a atividade demonstrou como a enumeração de usuários, combinada com credenciais vulneráveis, pode facilitar tentativas de acesso não autorizado a serviços SMB.
 

@@ -95,7 +95,7 @@ Para validar o resultado, foi realizada uma nova conexão ao serviço FTP, utili
 
 A autenticação foi concluída com sucesso, confirmando que a combinação encontrada permitia acesso ao serviço.
 
-![Login Successful](imagens/05-login-successfull.png)
+![Login Successful](imagens/05-login-successful.png)
 
 **Conclusão do exercício:** a atividade demonstrou os riscos associados ao uso de credenciais fracas e à ausência de mecanismos adequados de proteção contra tentativas automatizadas de autenticação.
 

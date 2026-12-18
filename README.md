@@ -49,7 +49,7 @@ A análise permitiu identificar os serviços disponíveis nas portas selecionada
 
 **Objetivo:** simular tentativas automatizadas de autenticação no serviço FTP do Metasploitable 2, utilizando combinações de usuários e senhas armazenadas em wordlists.
 
-**3.1 — Identificação do serviço**
+**3.1 - Identificação do serviço**
 
 Após a análise realizada com Nmap, foi identificada a disponibilidade do serviço FTP na máquina de destino.
 
@@ -61,7 +61,7 @@ ftp 192.168.56.101
 
 Após uma tentativa de autenticação sem sucesso, foram preparadas listas de possíveis usuários e senhas para a realização dos testes.
 
-**3.2 — Criação das wordlists**
+**3.2 - Criação das wordlists**
 
 Lista de usuários:
 
@@ -76,7 +76,7 @@ echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt
 ```
 ![Criando Wordlists](imagens/03-criando-wordlists.png)
 
-**3.3 — Execução com Medusa**
+**3.3 - Execução com Medusa**
 
 Com as listas preparadas, foi utilizada a ferramenta Medusa para realizar as tentativas automatizadas de autenticação:
 
@@ -87,7 +87,7 @@ medusa -h 192.168.56.101 -U users.txt -P pass.txt -M ftp -t 6
 
 O comando utilizou o módulo FTP, as duas wordlists criadas e seis tarefas simultâneas.
 
-**3.4 — Resultado e validação**
+**3.4 - Resultado e validação**
 
 Durante a execução, a ferramenta identificou uma combinação de usuário e senha que retornou o status `SUCCESS`.
 
@@ -104,7 +104,7 @@ A autenticação foi concluída com sucesso, confirmando que a combinação enco
 
 **Objetivo:** realizar uma simulação de tentativas automatizadas de autenticação em um formulário web, utilizando o DVWA (Damn Vulnerable Web Application).
 
-**4.1 — Acesso e análise do formulário**
+**4.1 - Acesso e análise do formulário**
 
 Inicialmente, foi acessada a aplicação DVWA pelo navegador, utilizando o endereço IP da máquina Metasploitable 2.
 
@@ -116,13 +116,13 @@ Em seguida, foram abertas as Ferramentas do Desenvolvedor do navegador, acessada
 
 Nessa etapa, foram analisadas as requisições realizadas pelo formulário, identificando os campos enviados e a mensagem retornada pela aplicação quando a autenticação não era bem-sucedida.
 
-**4.2 — Criação das wordlists**
+**4.2 - Criação das wordlists**
 
 Foram criadas duas novas listas, uma contendo possíveis nomes de usuários e outra contendo possíveis senhas, seguindo o mesmo procedimento utilizado no exercício anterior.
 
 ![Criando Wordlists](imagens/07-criacao-wordlists.png)
 
-**4.3 — Execução com Medusa**
+**4.3 - Execução com Medusa**
 
 Foi utilizado o módulo HTTP da ferramenta Medusa para realizar as tentativas de autenticação no formulário.
 
@@ -136,7 +136,7 @@ medusa -h 192.168.56.101 -U users.txt -P pass.txt -M http \
 ```
 
 
-**4.4 — Análise dos resultados e validação**
+**4.4 - Análise dos resultados e validação**
 
 Durante a execução, foram identificados resultados `SUCCESS` que não correspondiam a autenticações realmente válidas, caracterizando falsos positivos. Diante disso, consultei o DIO Agent para investigar o comportamento apresentado e testar uma variação do comando. Também consultei as opções de ajuda da Medusa, utilizando os parâmetros -M e -q para verificar informações sobre o módulo HTTP e sua utilização.
 
@@ -155,7 +155,7 @@ Para confirmar a descoberta, foi realizado um novo login manual no DVWA utilizan
 
 **Objetivo:** simular um cenário corporativo com configurações inadequadas de segurança, realizando enumeração de usuários e testes de autenticação no serviço SMB.
 
-**5.1 — Enumeração com Enum4linux**
+**5.1 - Enumeração com Enum4linux**
 
 Inicialmente, foi utilizada a ferramenta Enum4linux para obter informações sobre o serviço SMB da máquina de destino:
 
@@ -175,7 +175,7 @@ less enum4_output.txt
 
 A enumeração permitiu identificar informações do serviço e uma lista de usuários disponíveis no ambiente.
 
-**5.2 — Criação das wordlists**
+**5.2 - Criação das wordlists**
 
 Com base nas informações levantadas, foram preparadas as listas utilizadas nos testes.
 
@@ -193,7 +193,7 @@ echo -e "password\n123456\nWelcome123\nmsfadmin" > senhas_spray.txt
 
 ![Wordlists](imagens/11-criacao-wordlists.png)
 
-**5.3 — Execução com Medusa**
+**5.3 - Execução com Medusa**
 
 Foi utilizado o módulo SMBNT da ferramenta Medusa para realizar os testes de autenticação:
 
@@ -205,7 +205,7 @@ medusa -h 192.168.56.101 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T 5
 
 A execução utilizou as listas preparadas, o módulo SMBNT e os parâmetros de tarefas simultâneas definidos no comando.
 
-**5.4 — Validação com smbclient**
+**5.4 - Validação com smbclient**
 
 Após a identificação de uma combinação válida pelo Medusa, foi utilizado o cliente SMB para verificar a autenticação e consultar os compartilhamentos disponíveis:
 
